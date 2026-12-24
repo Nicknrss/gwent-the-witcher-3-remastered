@@ -1,0 +1,1338 @@
+:root {
+    --bg: #050607;
+    --panel: #19191b;
+    --card-border: #75634d;
+    --gold: #c5a66a;
+    --text: #eee8dc;
+    --muted: #a7a99f;
+    --green: #6dbb75;
+    --border: #38383b;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: radial-gradient(ellipse at 12% 18%, rgba(115,104,87,.15), transparent 30%), radial-gradient(ellipse at 86% 72%, rgba(83,91,99,.13), transparent 34%), repeating-linear-gradient(135deg, rgba(255,255,255,.012) 0 1px, transparent 1px 7px), #09090b;
+    color: var(--text);
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+header {
+    text-align: center;
+    padding: 38px 16px 28px;
+    background: linear-gradient(#111214, var(--bg));
+    border-bottom: 1px solid var(--border);
+}
+
+.eyebrow {
+    color: var(--gold);
+    letter-spacing: 4px;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+h1 {
+    margin: 14px 0 8px;
+    font-size: clamp(26px, 5vw, 44px);
+    text-transform: uppercase;
+}
+
+.subtitle {
+    color: var(--muted);
+    margin: 0 auto;
+    max-width: 650px;
+    line-height: 1.6;
+}
+
+.language-bar {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 22px;
+}
+
+button, select, input {
+    font: inherit;
+}
+
+button, select, input {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 13px;
+}
+
+button {
+    background: #292e26;
+    color: var(--text);
+    cursor: pointer;
+}
+
+button:hover {
+    border-color: var(--gold);
+}
+
+button.active {
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+main {
+    position: relative;
+    isolation: isolate;
+    max-width: 1200px;
+    padding: 24px 16px 60px;
+    margin: auto;
+}
+
+.progress-panel {
+    background: #111214;
+    border: 1px solid #333438;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 24px;
+}
+
+.progress-heading {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.progress-heading strong {
+    color: var(--gold);
+    font-size: 20px;
+}
+
+.progress-track {
+    height: 12px;
+    border-radius: 20px;
+    background: #080a08;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0;
+    background: var(--green);
+    transition: width .25s;
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+input, select {
+    background: var(--panel);
+    color: var(--text);
+}
+
+#search {
+    flex: 1 1 220px;
+    min-width: 0;
+}
+
+.section-title {
+    color: var(--gold);
+    font-size: 22px;
+    margin: 24px 0 16px;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+    gap: 16px;
+}
+
+.card {
+    position: relative;
+    padding: 7px;
+    background: linear-gradient(145deg, #222124, #171719);
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform .2s, border-color .2s;
+    text-align: center;
+    color: var(--text);
+    min-width: 0;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    border-color: var(--gold);
+}
+
+.card-art {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    border-radius: 4px;
+    background: #252529;
+}
+
+.card img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 4px;
+    background: #252529;
+    filter: blur(3px) grayscale(1);
+    opacity: .58;
+    transform: scale(1.035);
+    transition: filter .25s, opacity .25s, transform .25s;
+}
+
+.card-lock {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #f1dfb7;
+    background: rgba(8, 8, 9, .12);
+    pointer-events: none;
+}
+
+.card-lock svg {
+    width: clamp(30px, 42%, 54px);
+    height: auto;
+    filter: drop-shadow(0 2px 5px rgba(0, 0, 0, .95));
+    fill: currentColor;
+    stroke: #171412;
+    stroke-width: 1.2;
+}
+
+.card.collected img {
+    filter: none;
+    opacity: 1;
+    transform: none;
+}
+
+.card.collected .card-lock {
+    display: none;
+}
+
+.card-name {
+    display: block;
+    padding: 10px 2px 4px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.card-status {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    padding-bottom: 5px;
+}
+
+.card.collected {
+    border-color: var(--card-border);
+}
+
+.card.collected .card-status {
+    color: var(--green);
+}
+
+.checkmark {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 30px;
+    height: 30px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: var(--green);
+    color: #071007;
+    border: 2px solid #e6f5df;
+    border-radius: 50%;
+    font-family: Arial, sans-serif;
+    font-size: 20px;
+    font-weight: bold;
+    z-index: 1;
+}
+
+.card.collected .checkmark {
+    display: flex;
+}
+
+.empty {
+    color: var(--muted);
+    padding: 28px 0;
+    text-align: center;
+    grid-column: 1 / -1;
+}
+
+footer {
+    text-align: center;
+    border-top: 1px solid var(--border);
+    padding: 22px 12px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+@media (min-width: 1100px) {
+    .card-grid {
+        grid-template-columns: repeat(auto-fill, minmax(108px, 1fr));
+        gap: 12px;
+    }
+}
+
+@media (min-width: 1500px) {
+    .card-grid {
+        grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+        gap: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .progress-panel {
+        padding: 15px;
+    }
+}
+    
+/* Minha Coleção: amarelo na base, PNGs transparentes repetidos acima dele e cartas no primeiro plano. */
+body { background-color:#09090b; }
+#collectionPage {
+    position: relative;
+    isolation: isolate;
+    background-color: #4a391c;
+    background-image:
+      radial-gradient(ellipse at 50% 18%, rgba(174,133,57,.10), transparent 64%),
+      linear-gradient(135deg, #493719 0%, #3a2d19 52%, #514022 100%);
+    background-size: cover;
+    background-position: center;
+}
+#collectionPage::before {
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+    opacity:.18;
+    background-image:
+      url("../img/site/bg-elfos.webp"),
+      url("../img/site/bg-monstros.webp"),
+      url("../img/site/bg-norte.webp"),
+      url("../img/site/bg-nilf.webp");
+    background-repeat: repeat, repeat, repeat, repeat;
+    background-size: 218px 190px, 218px 190px, 218px 190px, 218px 190px;
+    background-position: 0 0, 109px 48px, 54px 95px, 163px 143px;
+    filter: saturate(.85) contrast(1.04);
+}
+#collectionPage > * { position:relative; z-index:1; }
+.card { box-shadow: 0 8px 22px rgba(0,0,0,.34), inset 0 0 0 1px rgba(220,195,153,.07); }
+.card.collected { border-color:#8c7655; }
+
+.site-header { background: rgba(5,6,7,.94); border-bottom: 1px solid #29292c; }
+.progress-heading strong { color: #e3bd55; }
+.home-hero { position: relative; min-height: min(690px, calc(100vh - 90px)); display:flex; align-items:center; justify-content:center; overflow:hidden; isolation:isolate; text-align:center; background: radial-gradient(ellipse at 50% 42%, rgba(70,76,82,.34), transparent 38%), radial-gradient(ellipse at 18% 60%, rgba(100,100,100,.17), transparent 34%), radial-gradient(ellipse at 82% 35%, rgba(75,75,75,.18), transparent 32%), linear-gradient(120deg,#090a0c,#151719 48%,#050607); }
+.home-hero::before,.home-hero::after { content:""; position:absolute; inset:-15%; z-index:-1; pointer-events:none; background: radial-gradient(ellipse at 20% 40%,rgba(150,150,150,.10),transparent 24%),radial-gradient(ellipse at 65% 65%,rgba(110,110,110,.09),transparent 30%),radial-gradient(ellipse at 80% 20%,rgba(130,130,130,.08),transparent 22%); filter:blur(30px); animation:smokeDrift 18s ease-in-out infinite alternate; }
+.home-hero::after { transform:scaleX(-1); animation-duration:24s; opacity:.65; }
+@keyframes smokeDrift { from { transform:translate3d(-2%,1%,0) scale(1); } to { transform:translate3d(3%,-2%,0) scale(1.12); } }
+.hero-shade { position:absolute; inset:0; background:linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,.12) 50%,rgba(0,0,0,.58)),linear-gradient(0deg,rgba(0,0,0,.62),transparent 45%,rgba(0,0,0,.22)); z-index:-1; }
+.hero-content { max-width:850px; padding:70px 24px; }
+    
+.home-title-image {
+    display: block;
+    width: min(100%, 900px);
+    max-height: 400px;
+    height: auto;
+    object-fit: contain;
+    margin: 0 auto 24px;
+}
+    
+.hero-kicker { color:#c5a66a; letter-spacing:.28em; font-size:12px; }
+.hero-content h2 { font-size:clamp(38px,7vw,76px); margin:14px 0; text-shadow:0 4px 24px #000; }
+.hero-content>p:not(.hero-kicker) { color:#d0d0d0; font-size:clamp(16px,2vw,20px); line-height:1.6; }
+.hero-actions { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:14px; margin-top:30px; }
+.hero-actions button { padding:14px 24px; border:1px solid #a43a42; background:rgba(12,13,15,.84); text-transform:uppercase; letter-spacing:.06em; }
+.hero-actions button:hover { background:#7f252d; border-color:#c5a66a; }
+.content-page { max-width:1000px; min-height:55vh; margin:0 auto; padding:60px 24px; }
+.content-page h2 { color:#eee8dc; font-size:clamp(28px,4vw,42px); }
+.tutorial-panel { border:1px solid #333438; background:#111214; padding:24px; border-radius:8px; line-height:1.7; }
+.tutorial-panel h3 { color:#c5a66a; }
+.practice-explanation p { margin: 0 0 14px; }
+.practice-explanation h4 { color:#c5a66a; margin: 18px 0 8px; }
+.practice-explanation ul { margin: 0 0 16px; padding-left: 24px; }
+.practice-explanation li { margin: 0 0 8px; }
+
+.index-tabs{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 22px;border-bottom:1px solid #383333;padding-bottom:12px}
+.index-tab,.index-next,.index-secondary{border:1px solid #51433a;background:#171719;color:#eee8dc;border-radius:5px;padding:11px 15px;cursor:pointer;font:inherit;transition:background .18s,border-color .18s,color .18s}
+.index-tab:hover,.index-secondary:hover{border-color:#c5a66a;background:#242020}
+.index-tab.is-active,.index-next{background:#6f252c;border-color:#a94a4f;color:#fff}
+.index-tab.is-active{box-shadow:inset 0 -2px #c5a66a}
+.index-tab:focus-visible,.index-next:focus-visible,.index-secondary:focus-visible{outline:2px solid #e4c77d;outline-offset:3px}
+.index-tab-panel{animation:indexFade .2s ease}
+@keyframes indexFade{from{opacity:.65;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+.index-reading p,.board-intro p{line-height:1.8;color:#d3d0ca}
+.index-reading p{margin:0 0 15px}
+.index-next{margin-top:12px}
+.gwent-board-figure{margin:22px 0 26px;padding:10px;background:#0b0b0c;border:1px solid #40352c;border-radius:8px}
+.gwent-board-figure img{display:block;width:100%;height:auto;border-radius:4px}
+.gwent-board-figure figcaption{padding:10px 5px 2px;color:#a9a5a0;font-size:.88rem}
+.board-key{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.board-key-item{display:flex;gap:13px;align-items:flex-start;padding:16px;border:1px solid #393438;border-radius:7px;background:linear-gradient(145deg,#151516,#101011)}
+.board-key-icon{font-size:24px;line-height:1.3;flex:0 0 30px;text-align:center}
+.board-key-item h4{margin:0 0 6px;color:#c5a66a;font-size:1rem}
+.board-key-item p{margin:0;color:#d0cdca;line-height:1.65;font-size:.94rem}
+.index-panel-actions{display:flex;justify-content:space-between;gap:12px;margin-top:24px}
+.index-note{color:#b7a98f;font-size:.95rem;border-left:3px solid #8e373e;padding:8px 12px;background:#191617}
+@media(max-width:650px){.index-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.index-tab{padding:10px 8px;font-size:.9rem}.board-key{grid-template-columns:1fr}.index-panel-actions{flex-wrap:wrap}.index-panel-actions button{flex:1 1 150px}.gwent-board-figure{padding:5px}}
+@media(prefers-reduced-motion:reduce){.index-tab-panel{animation:none}.index-tab,.index-next,.index-secondary{transition:none}}
+
+[hidden] { display:none !important; }
+@media(max-width:760px) {
+    .site-logo {
+        width:145px;
+        max-height:80px;
+    }
+
+    .home-hero {
+        min-height:70vh;
+    }
+
+    .home-title-image {
+        width:min(100%, 460px);
+        max-height:200px;
+    }
+}
+@media(prefers-reduced-motion:reduce) { .home-hero::before,.home-hero::after { animation:none; } }
+
+/* ===== NAVEGAÇÃO PRINCIPAL ===== */
+
+.site-header {
+    position: relative;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 14px 5%;
+    min-height: 100px;
+    background: rgba(13, 13, 15, 0.96);
+    border-bottom: 1px solid rgba(197, 166, 106, 0.2);
+}
+
+.site-logo {
+    display: block;
+    width: 190px;
+    max-height: 105px;
+    object-fit: contain;
+}
+
+.site-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+}
+
+.site-nav button,
+.language-menu button {
+    border: none;
+    background: transparent;
+    color: #eee8dc;
+    cursor: pointer;
+}
+
+.site-nav button {
+    padding: 10px 0;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.site-nav button:hover,
+.site-nav button.active {
+    color: #c5a66a;
+}
+
+.language-picker {
+    position: relative;
+}
+
+.language-trigger {
+    min-width: 48px;
+    font-size: 23px;
+}
+
+.language-menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    min-width: 160px;
+    padding: 8px;
+    background: #111113;
+    border: 1px solid rgba(197,166,106,.42);
+    border-radius: 6px;
+}
+
+.language-menu button {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    text-align: left;
+}
+
+.language-menu button:hover {
+    background: #292e26;
+    color: #c5a66a;
+}
+
+.language-menu[hidden] {
+    display: none;
+}
+
+
+/* Leques decorativos com as 12 cartas marcadas mais recentemente */
+.home-hero { isolation:isolate; }
+.recent-fan { position:absolute; bottom:20px; width:min(36%,500px); height:clamp(150px,28vw,310px); z-index:0; pointer-events:none; }
+.recent-fan-left { left:1.5%; }
+.recent-fan-right { right:1.5%; }
+.recent-fan-card { position:absolute; bottom:0; left:50%; width:clamp(66px,8vw,125px); aspect-ratio: 2 / 3; object-fit:cover; border-radius:7px; border:1px solid rgba(197,166,106,.65); box-shadow:0 8px 22px rgba(0,0,0,.75); transform-origin:50% 115%; opacity:.92; }
+.hero-content { position:relative; z-index:2; }
+.hero-shade { z-index:1; }
+@media(max-width:760px) {
+  .recent-fan { width:47%; height:clamp(110px,30vw,180px); bottom:12px; }
+  .recent-fan-left { left:-5%; }
+  .recent-fan-right { right:-5%; }
+  .recent-fan-card { width:clamp(43px,13vw,78px); }
+  .hero-content { padding:42px 18px 170px; }
+  .site-nav { width:min(270px,78vw); padding:14px 18px 24px; }
+}
+
+/* Desktop: centraliza os links no cabeçalho e desloca a marca um pouco à esquerda.
+   As regras mobile abaixo continuam controlando o cabeçalho em telas pequenas. */
+@media (min-width: 761px) {
+    .site-header {
+        justify-content: space-between;
+        position: relative;
+    }
+    .site-header > a#homeLogoLink {
+        margin-left: -1.5%;
+        flex: 0 0 auto;
+    }
+    .site-nav {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        white-space: nowrap;
+    }
+    .site-header > .language-picker {
+        margin-left: auto;
+        flex: 0 0 auto;
+    }
+}
+
+/* ===== BOTÃO DO MENU LATERAL ===== */
+
+.sidebar-toggle {
+    display: none;
+    font-size: 25px;
+    padding: 8px 12px;
+}
+
+/* ===== RESPONSIVIDADE ===== */
+
+@media (max-width: 760px) {
+    .site-header {
+        padding: 12px 16px;
+        min-height: 78px;
+        gap: 12px;
+    }
+
+    .site-logo { width: 128px; max-height: 65px; }
+    .site-header > a#homeLogoLink { position:absolute; left:50%; transform:translateX(-50%); }
+    .language-picker { margin-left:auto; }
+
+    .sidebar-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        position: fixed;
+        top: 14px;
+        left: 16px;
+        z-index: 10002;
+        color: #c5a66a;
+        border: 1px solid rgba(197,166,106,.35);
+        background: #171719;
+        border-radius: 6px;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        line-height: 1;
+    }
+    body.menu-is-open .sidebar-toggle { color: #c5a66a; }
+    .site-nav::before {
+        content: attr(data-menu-title);
+        display: block;
+        color: #c5a66a;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        padding: 2px 10px 14px;
+        border-bottom: 1px solid rgba(197,166,106,.22);
+        margin-bottom: 8px;
+    }
+
+    .site-nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: min(290px, 85vw);
+        padding: 76px 24px 30px;
+        background: #09090b;
+        opacity: 1;
+        filter: none;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        border-right: 1px solid #49413a;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        gap: 8px;
+        transform: translateX(-105%);
+        transition: transform 0.25s ease;
+        z-index: 10001;
+        visibility: visible;
+        pointer-events: auto;
+        isolation: isolate;
+    }
+
+    .site-nav.open {
+        transform: translateX(0);
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+    .site-nav button {
+        padding: 16px 10px;
+        text-align: left;
+        border-bottom: 1px solid rgba(197, 166, 106, 0.15);
+    }
+
+    .language-trigger {
+        font-size: 21px;
+    }
+    .site-header > a { margin-left: 52px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .site-nav {
+        transition: none;
+    }
+}
+
+/* Ajustes de acabamento: paleta carvão e bronze, sem botões verdes */
+button, select, input {
+    accent-color: #b99a61;
+}
+.controls button, #toggleAllButton, .sidebar-toggle, .language-trigger {
+    background: #242426;
+    color: #eee8dc;
+    border: 1px solid #51483b;
+    border-radius: 6px;
+}
+.controls button:hover, #toggleAllButton:hover, .sidebar-toggle:hover, .language-trigger:hover {
+    background: #34302a;
+    border-color: #9b8050;
+}
+.card {
+    background: #1b1b1d;
+    border-color: #77664e;
+}
+.card.collected {
+    border-color: #77664e;
+}
+.sidebar-close { display:none; }
+.menu-backdrop { display:none; }
+@media (max-width: 760px) {
+    .site-nav .sidebar-close {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        min-height: 44px;
+        padding: 8px 10px;
+        font-size: 24px;
+        background: transparent;
+        color: #d2b77f;
+        border: 1px solid #51483b;
+        border-radius: 6px;
+        margin-bottom: 10px;
+    }
+    .menu-backdrop {
+        display:block;
+        position:fixed;
+        inset:0;
+        z-index:9998;
+        background:rgba(0,0,0,.72);
+        opacity:0;
+        pointer-events:none;
+        transition:opacity .2s ease;
+    }
+    .menu-backdrop.visible {
+        opacity:1;
+        pointer-events:auto;
+    }
+    /* A navegação precisa ficar acima do fundo escurecido, sem herdar filtros. */
+    .site-header {
+        position:relative;
+        z-index:10006 !important;
+        filter:none !important;
+        opacity:1 !important;
+        transform:none;
+        isolation:isolate;
+    }
+    .site-nav {
+        position:fixed;
+        z-index:10007 !important;
+        background:#09090b !important;
+        opacity:1 !important;
+        filter:none !important;
+        pointer-events:auto !important;
+        isolation:isolate;
+    }
+    .sidebar-toggle {
+        position:fixed;
+        z-index:10008 !important;
+        pointer-events:auto !important;
+    }
+    .site-nav button {
+        position: relative;
+        z-index: 1;
+        color: #eee8dc;
+        opacity: 1;
+        pointer-events: auto;
+    }
+    .site-nav button:hover,
+    .site-nav button:focus-visible,
+    .site-nav button.active {
+        color: #d2b77f;
+        background: rgba(197,166,106,.08);
+        outline-offset: 3px;
+    }
+    body.menu-is-open .site-nav,
+    body.menu-is-open .site-nav * {
+        filter:none !important;
+        opacity:1;
+        pointer-events:auto;
+    }
+    body.menu-is-open .site-nav button {
+        position:relative;
+        z-index:10003;
+        min-height:44px;
+        cursor:pointer;
+        touch-action:manipulation;
+    }
+}
+
+
+/* Ajustes finais responsivos e de cartas inteiras */
+.card img { object-fit: contain !important; }
+.card { overflow: visible; }
+/* A coleção ocupa toda a largura da página abaixo do cabeçalho; não fica presa ao miolo central. */
+#collectionPage {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    position: relative;
+    isolation: isolate;
+    background-color: #4a391c;
+    background-image:
+      radial-gradient(ellipse at 50% 18%, rgba(174,133,57,.10), transparent 64%),
+      linear-gradient(135deg, #493719 0%, #3a2d19 52%, #514022 100%);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center top;
+}
+#collectionPage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: .18;
+    background-image:
+      url("../img/site/bg-elfos.webp"),
+      url("../img/site/bg-monstros.webp"),
+      url("../img/site/bg-norte.webp"),
+      url("../img/site/bg-nilf.webp");
+    background-repeat: repeat, repeat, repeat, repeat;
+    background-size: 218px 190px, 218px 190px, 218px 190px, 218px 190px;
+    background-position: 0 0, 109px 48px, 54px 95px, 163px 143px;
+    filter: saturate(.85) contrast(1.04);
+}
+#collectionPage > * { position: relative; z-index: 1; }
+/* Desktop: manter o formato das cartas, mas aproveitar a largura toda e permitir cartas maiores. */
+@media (min-width: 761px) {
+    #collectionPage { padding: 28px clamp(22px, 3vw, 54px) 64px; }
+    #collectionPage .card-grid {
+        grid-template-columns: repeat(auto-fill, minmax(158px, 1fr));
+        gap: 18px;
+    }
+    #collectionPage .controls,
+    #collectionPage .progress-panel,
+    #collectionPage .section-title,
+    #collectionPage #cardsContainer,
+    #collectionPage #cardsGrid { width: 100%; max-width: none; }
+}
+@media (min-width: 1500px) {
+    #collectionPage .card-grid {
+        grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+        gap: 20px;
+    }
+}
+@media(max-width:760px) {
+ .site-header { display:flex; justify-content:flex-end; position:relative; z-index:10006 !important; }
+ .site-header > a#homeLogoLink { position:absolute; left:50%; top:50%; margin:0 !important; transform:translate(-50%,-50%); z-index:10007; width:max-content; max-width:calc(100% - 116px); display:flex; align-items:center; justify-content:center; }
+ .site-logo { display:block; width:clamp(104px, 30vw, 138px); max-width:100%; max-height:62px; object-fit:contain; }
+ .sidebar-toggle { left:12px; top:17px; z-index:10008 !important; }
+ .site-nav { z-index:10007 !important; }
+ .menu-backdrop { z-index:10003; }
+ .site-nav::before { content:attr(data-menu-title); }
+ .hero-actions { display:flex; flex-direction:column; align-items:center; gap:12px; }
+ .hero-actions button { width:min(100%, 310px); }
+ #heroGetCards { align-self:center; }
+}
+
+/* Guia interativo: habilidades e exemplos de cartas */
+.ability-list{display:grid;gap:18px;margin:20px 0 8px}
+.ability-block{display:grid;grid-template-columns:minmax(220px,1fr) minmax(0,1.35fr);gap:22px;align-items:center;padding:22px;border:1px solid rgba(214,174,91,.27);border-radius:16px;background:linear-gradient(135deg,rgba(36,29,21,.92),rgba(15,15,16,.94));box-shadow:0 10px 28px rgba(0,0,0,.18)}
+.ability-copy h4{font-size:1.25rem;margin:4px 0 9px;color:#f0d49a}.ability-copy p{line-height:1.65;margin:0;color:#e4ded3}.ability-symbol{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;background:rgba(206,163,78,.14);border:1px solid rgba(206,163,78,.35);color:#e8c57e;font-size:1.35rem}
+.ability-cards{display:flex;flex-wrap:wrap;gap:14px;align-items:stretch}.ability-card{width:clamp(112px,15%,150px);margin:0;padding:9px;border-radius:12px;background:rgba(0,0,0,.26);border:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}.ability-card img{display:block;width:100%;height:auto;max-height:220px;object-fit:contain;border-radius:7px}.ability-card figcaption{display:grid;gap:4px;font-size:.83rem;line-height:1.35}.ability-card figcaption strong{color:#f3e5c5}.ability-card figcaption span{color:#bcb4a5}.ability-cards-four .ability-card{width:clamp(95px,13%,132px)}
+@media(max-width:760px){.ability-block{grid-template-columns:1fr;gap:16px;padding:16px}.ability-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:10px}.ability-card,.ability-cards-four .ability-card{width:auto}.ability-card img{max-height:210px}.ability-card figcaption{font-size:.78rem}}
+
+
+/* Gwent interactive practice */
+.gwent-practice-layout{display:grid;grid-template-columns:minmax(260px,.85fr) minmax(0,1.6fr);gap:18px;margin:20px 0}
+.gwent-practice-deck,.gwent-practice-field{min-width:0;border:1px solid #40352c;background:#111214;border-radius:8px;padding:14px}
+.gwent-practice-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.gwent-practice-heading h4{margin:0;color:#c5a66a;font-size:1.05rem}
+.gwent-deck-counter{display:flex;align-items:center;gap:7px;color:#e8dfd1;font-size:.78rem}
+.gwent-deck-counter strong{display:grid;place-items:center;min-width:34px;height:34px;border:1px solid #c5a66a;border-radius:5px;background:#211b14;color:#fff;font-size:1.1rem}
+.gwent-practice-help{font-size:.86rem;line-height:1.5;color:#bdb7ae}
+.gwent-card-tray{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.gwent-card-choice{min-width:0;border:1px solid #4a4237;background:#191817;color:#f4eee4;border-radius:6px;padding:6px;cursor:grab;text-align:center;touch-action:manipulation}
+.gwent-card-choice img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:contain;border-radius:3px}
+.gwent-card-choice strong{display:block;font-size:.72rem;line-height:1.25;margin-top:5px;overflow-wrap:anywhere}
+.gwent-card-choice small{display:block;color:#c5a66a;font-size:.67rem;margin-top:3px}
+.gwent-card-choice.is-selected{outline:2px solid #c5a66a;background:#30271b}
+.gwent-board-stage{position:relative;width:100%;overflow:hidden;border:1px solid #40352c;border-radius:6px;background:#0a0908;line-height:0}
+.gwent-board-stage>img{display:block;width:100%;height:auto}
+.gwent-board-score,.gwent-board-deck-count{position:absolute;z-index:4;display:grid;place-items:center;color:#fff;font-weight:800;text-shadow:0 1px 3px #000;background:rgba(18,16,13,.9);border:1px solid #d4b36e;box-shadow:0 1px 4px #000;line-height:1}
+.gwent-board-score{left:22.1%;top:43%;width:4.5%;aspect-ratio:1;border-radius:50%;font-size:clamp(10px,1.4vw,19px)}
+.gwent-board-deck-count{left:14.2%;top:39%;width:3.3%;aspect-ratio:1;border-radius:3px;font-size:clamp(9px,1.05vw,14px)}
+.gwent-drop-row{position:absolute;left:30%;width:49%;height:18.5%;display:flex;align-items:center;gap:3px;padding:2px 4px;box-sizing:border-box;border:1px dashed transparent;border-radius:3px;line-height:normal;transition:border-color .12s,background .12s}
+.gwent-drop-melee{top:1.5%}.gwent-drop-ranged{top:21.4%}.gwent-drop-siege{top:41.4%}
+.gwent-drop-row.is-over,.gwent-drop-row:focus-visible{border-color:#e4c477;background:rgba(211,173,91,.18);outline:none}
+.gwent-row-label{position:absolute;left:4px;top:2px;font-size:clamp(7px,.65vw,10px);color:#f8e5bb;text-shadow:0 1px 3px #000;opacity:.85;pointer-events:none}
+.gwent-row-cards{display:flex;align-items:center;gap:3px;flex-wrap:nowrap;width:100%;height:100%;overflow:hidden;padding-top:8px;box-sizing:border-box}
+.gwent-board-card{height:90%;max-width:13%;min-width:0;aspect-ratio:2/3;border:1px solid #d5b56e;border-radius:3px;overflow:hidden;padding:0;background:#19130d;cursor:pointer;box-shadow:0 1px 4px #000;line-height:normal}
+.gwent-board-card img{display:block;width:100%;height:100%;object-fit:cover}
+.gwent-board-card:hover{transform:translateY(-2px)}
+.gwent-practice-status{min-height:2.5em;color:#e5d3ae;font-size:.9rem;line-height:1.5;margin:10px 2px}
+.gwent-practice-actions{display:flex;justify-content:flex-end}
+@media(max-width:800px){.gwent-practice-layout{grid-template-columns:1fr}.gwent-card-tray{grid-template-columns:repeat(5,minmax(0,1fr))}.gwent-board-score{font-size:clamp(9px,2.5vw,17px)}.gwent-board-deck-count{font-size:clamp(8px,2vw,13px)}.gwent-row-label{font-size:clamp(6px,1.1vw,9px)}}
+@media(max-width:480px){.gwent-practice-layout{gap:10px}.gwent-practice-deck,.gwent-practice-field{padding:8px}.gwent-card-tray{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.gwent-card-choice{padding:4px}.gwent-card-choice strong{font-size:.65rem}.gwent-drop-row{left:29%;width:51%;padding:1px 2px}.gwent-board-card{max-width:16%}.gwent-row-cards{gap:1px}.gwent-row-label{opacity:.9}}
+
+
+/* Cartas disponíveis encaixadas na área vazia abaixo da fileira de cerco. */
+#indexPage .gwent-board-stage { position:relative; }
+#indexPage .gwent-available-cards {
+    position: absolute;
+    left: 29%;
+    top: 63%;
+    width: 50%;
+    height: 24%;
+    margin: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    padding: 0 6px 5px;
+}
+#indexPage .gwent-available-cards .gwent-practice-heading { flex:0 0 auto; margin:0 0 2px; min-height:0; gap:4px; }
+#indexPage .gwent-available-cards .gwent-practice-heading h4 { font-size:clamp(7px,.8vw,12px); line-height:1; color:#e7d2a3; text-shadow:0 1px 3px #000; }
+#indexPage .gwent-available-cards .gwent-deck-counter { font-size:clamp(6px,.55vw,9px); gap:2px; }
+#indexPage .gwent-available-cards .gwent-deck-counter strong { min-width:18px; height:18px; font-size:10px; }
+#indexPage .gwent-available-cards .gwent-card-tray {
+    display: flex;
+    flex: 1 1 auto;
+    min-height: 0;
+    gap: 6px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    box-sizing: border-box;
+    scrollbar-width: thin;
+}
+#indexPage .gwent-available-cards .gwent-card-choice {
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 0;
+    height: 100%;
+    max-height: 100%;
+    aspect-ratio: 2 / 3;
+    box-sizing: border-box;
+    padding: 0;
+    display: block;
+    overflow: hidden;
+    background: transparent;
+    border: 1px solid #d5b56e;
+    border-radius: 2px;
+    box-shadow: none;
+}
+#indexPage .gwent-available-cards .gwent-card-choice img { display: block; height: 100%; width: 100%; min-height: 0; aspect-ratio: 2 / 3; object-fit: contain; }
+#indexPage .gwent-available-cards .gwent-card-choice strong { display:none; }
+#indexPage .gwent-available-cards .gwent-card-choice small { display:none; }
+@media(max-width:800px) {
+ #indexPage .gwent-available-cards { left:29%; top:63%; width:50%; height:20%; }
+ #indexPage .gwent-available-cards .gwent-card-choice {
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 0;
+}
+ #indexPage .gwent-available-cards .gwent-practice-heading h4 { font-size:clamp(6px,1.5vw,10px); }
+}
+@media(max-width:480px) {
+ #indexPage .gwent-available-cards { left:29%; top:63%; width:50%; height:20%; }
+ #indexPage .gwent-available-cards .gwent-card-choice {
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 0;
+}
+ #indexPage .gwent-available-cards .gwent-card-choice strong { font-size:6px; }
+ #indexPage .gwent-available-cards .gwent-deck-counter strong { min-width:13px; height:13px; font-size:8px; }
+}
+
+/* Ajustes exclusivos da aba Índice / Praticar; Minha coleção permanece intacta. */
+#indexPage { max-width:none; width:100%; padding:clamp(20px,2.5vw,42px) clamp(14px,3vw,52px) 60px; }
+#indexPage #gwentPractice { width:100%; }
+#indexPage .gwent-practice-layout { grid-template-columns:minmax(260px,.58fr) minmax(0,2.2fr); gap:clamp(14px,2vw,28px); align-items:start; }
+#indexPage .gwent-practice-deck { background:transparent; border:0; padding:0; }
+#indexPage .gwent-practice-field { background:transparent; border:0; padding:0; }
+#indexPage .gwent-board-stage { border:0; border-radius:0; overflow:visible; background:transparent; }
+#indexPage .gwent-board-stage>img { width:100%; }
+#indexPage .gwent-card-tray { grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+#indexPage .gwent-card-choice { padding:7px; }
+#indexPage .gwent-card-choice strong { font-size:clamp(.68rem,.8vw,.88rem); }
+#indexPage .gwent-board-card { height:94%; max-width:14%; }
+#indexPage .gwent-practice-actions { justify-content:flex-start; }
+#indexPage .gwent-deck-builder { margin:14px 0 18px; padding:12px; border:1px solid #40352c; border-radius:8px; background:#111214; }
+#indexPage .gwent-deck-builder h5 { margin:0 0 8px; color:#c5a66a; font-size:.95rem; }
+#indexPage .gwent-deck-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
+#indexPage .gwent-deck-option { display:flex; align-items:center; gap:7px; padding:7px; text-align:left; font-size:.78rem; }
+#indexPage .gwent-deck-option input { accent-color:#c5a66a; flex:0 0 auto; }
+#indexPage .gwent-deck-option:has(input:checked) { border-color:#c5a66a; background:#30271b; }
+#indexPage .gwent-deck-option input:disabled { opacity:.6; }
+#indexPage .gwent-available-cards {
+    margin-top: 0;
+}
+#indexPage .gwent-available-cards .gwent-practice-heading { margin-bottom:10px; }
+#indexPage .gwent-card-tray { grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; }
+#indexPage .gwent-card-choice img { width:100%; height:auto; aspect-ratio:2/3; object-fit:cover; }
+#indexPage .gwent-card-choice { min-width:0; }
+#indexPage .gwent-practice-help { line-height:1.5; }
+@media(min-width:1500px) {
+ #indexPage .gwent-practice-layout { grid-template-columns:minmax(330px,.58fr) minmax(0,2.2fr); }
+ #indexPage .gwent-board-card { max-width:13%; }
+}
+@media(max-width:800px) {
+ #indexPage .gwent-practice-layout { grid-template-columns:1fr; }
+ #indexPage .gwent-practice-deck { order:2; }
+ #indexPage .gwent-practice-field { order:1; }
+ #indexPage .gwent-card-tray { grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; }
+ #indexPage .gwent-deck-options { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ #indexPage .gwent-practice-field { min-width:0; }
+ #indexPage .gwent-board-stage { width:100%; }
+ #indexPage .gwent-available-cards { margin-top:10px; }
+ #indexPage .gwent-deck-builder { margin:10px 0 14px; padding:10px; }
+ #indexPage .gwent-deck-option { padding:8px 6px; font-size:.76rem; }
+}
+@media(max-width:480px) {
+ #indexPage { padding-left:10px; padding-right:10px; }
+ #indexPage .gwent-card-tray { grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; }
+ #indexPage .gwent-practice-field { padding:0; min-width:0; }
+ #indexPage .gwent-deck-options { grid-template-columns:1fr; }
+ #indexPage .gwent-deck-builder h5 { font-size:.88rem; line-height:1.45; }
+ #indexPage .gwent-practice-heading { flex-wrap:wrap; gap:6px; }
+ #indexPage .gwent-board-stage { overflow:hidden; }
+ #indexPage .gwent-board-card { max-width:16%; }
+ #indexPage .gwent-row-cards { gap:1px; }
+ #indexPage .gwent-practice-status { font-size:.82rem; }
+}
+
+
+/* Indicadores de clima e Corneta na prática de Gwent */
+#indexPage .gwent-row-effects{position:absolute;right:4px;top:2px;z-index:3;display:flex;gap:3px;align-items:center;pointer-events:none;font-size:clamp(6px,.7vw,10px);line-height:1.2}
+#indexPage .gwent-effect-badge{display:inline-block;padding:2px 4px;border:1px solid rgba(238,208,137,.85);border-radius:3px;background:rgba(16,13,10,.88);color:#ffe4a6;text-shadow:0 1px 2px #000;white-space:nowrap}
+#indexPage .gwent-card-choice[data-special="true"]{border-color:#bca2d7;background:#211a29}
+#indexPage .gwent-card-choice[data-special="true"] small{color:#d7bdf1}
+@media(max-width:480px){#indexPage .gwent-row-effects{right:2px;font-size:6px;gap:2px}#indexPage .gwent-effect-badge{padding:1px 2px}}
+
+/* Clima fica no espaço acima do líder; as cartas na área inferior usam o mesmo molde compacto das cartas jogadas. */
+#indexPage .gwent-weather-slot{position:absolute;left:5.5%;top:2%;width:18%;height:25%;z-index:5;display:flex;align-items:flex-start;gap:3px;padding:2px;box-sizing:border-box;pointer-events:auto;}
+#indexPage .gwent-weather-slot-label{position:absolute;top:0;left:0;font-size:clamp(6px,.6vw,9px);line-height:1;color:#f3dca8;text-shadow:0 1px 3px #000;}
+#indexPage #gwentWeatherCards{display:flex;align-items:flex-start;gap:2px;width:100%;height:100%;padding-top:9px;box-sizing:border-box;}
+#indexPage .gwent-weather-card{height:75%;max-width:31%;aspect-ratio:2/3;min-width:0;padding:0;border:1px solid #d5b56e;border-radius:2px;overflow:hidden;background:#19130d;box-shadow:0 1px 3px #000;cursor:pointer;}
+#indexPage .gwent-weather-card img{display:block;width:100%;height:100%;object-fit:cover;}
+#indexPage .gwent-weather-card[aria-label*="Tempo Claro"]{border-color:#b9d5e9;}
+#indexPage .gwent-available-cards .gwent-card-tray { gap: 4px; align-items: center; }
+#indexPage .gwent-available-cards .gwent-card-choice {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+    height: 100% !important;
+    max-height: 100% !important;
+    aspect-ratio: 2 / 3 !important;
+    box-sizing: border-box;
+    padding: 0;
+    border: 1px solid #d5b56e;
+    border-radius: 2px;
+    background: transparent;
+    box-shadow: none;
+    overflow: hidden;
+}
+#indexPage .gwent-available-cards .gwent-card-choice img {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0;
+    object-fit: contain !important;
+}
+#indexPage .gwent-available-cards .gwent-card-choice strong{display:none;}
+@media(max-width:800px){#indexPage .gwent-weather-slot{left:5%;top:2%;width:19%;height:25%;}#indexPage .gwent-weather-card{max-width:32%;}#indexPage .gwent-available-cards .gwent-card-choice { flex: 0 0 auto; width: auto; min-width: 0; }}
+@media(max-width:480px){#indexPage .gwent-weather-slot{left:5%;top:2%;width:21%;height:25%;}#indexPage .gwent-weather-slot-label{font-size:6px;}#indexPage .gwent-weather-card{height:68%;max-width:31%;}#indexPage .gwent-available-cards .gwent-card-choice { flex: 0 0 auto; width: auto; min-width: 0; }}
+/* Ajuste exclusivo das cartas disponíveis em Praticar */
+#indexPage .gwent-available-cards .gwent-card-tray > .gwent-card-choice {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+    height: 100% !important;
+    max-height: 100% !important;
+    aspect-ratio: 2 / 3 !important;
+    box-sizing: border-box !important;
+}
+
+#indexPage .gwent-available-cards .gwent-card-tray > .gwent-card-choice img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+}
+
+/* Prática de Gwent: layout adaptável, especialmente para telas pequenas. */
+#indexPage .practice-guide {
+  margin: 0 0 18px;
+  border: 1px solid #40352c;
+  border-radius: 10px;
+  background: #111214;
+  color: #eee5d8;
+  overflow: hidden;
+}
+#indexPage .practice-guide > summary {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:14px 16px;
+  color:#c5a66a;
+  font-weight:700;
+  font-size:1rem;
+  cursor:pointer;
+  list-style:none;
+}
+#indexPage .practice-guide > summary::-webkit-details-marker { display:none; }
+#indexPage .practice-guide-chevron { font-size:1.25rem; line-height:1; flex:0 0 auto; }
+#indexPage .practice-guide[open] .practice-guide-chevron { transform:rotate(45deg); }
+#indexPage .practice-explanation { padding:0 16px 16px; font-size:.98rem; line-height:1.65; overflow-wrap:anywhere; }
+#indexPage .practice-explanation p { margin:0 0 12px; }
+#indexPage .practice-explanation h4 { margin:18px 0 8px; color:#c5a66a; }
+#indexPage .practice-explanation ul { padding-left:22px; margin:8px 0 14px; }
+#indexPage .practice-explanation li { margin:0 0 8px; }
+#indexPage .gwent-practice-layout { grid-template-columns:minmax(0,1fr); gap:18px; }
+#indexPage .gwent-practice-field { order:0; min-width:0; }
+#indexPage .gwent-practice-deck { order:1; min-width:0; }
+#indexPage .gwent-practice-actions { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
+#indexPage .gwent-practice-actions button { flex:1 1 170px; min-height:44px; white-space:normal; }
+#indexPage .gwent-deck-builder { margin-top:14px; }
+#indexPage .gwent-deck-options { grid-template-columns:repeat(2,minmax(0,1fr)); }
+#indexPage .gwent-deck-option { min-width:0; overflow-wrap:anywhere; }
+#indexPage .gwent-practice-status { overflow-wrap:anywhere; }
+@media(min-width:1000px) {
+  #indexPage .gwent-practice-layout { grid-template-columns:minmax(0,1fr); }
+  #indexPage .gwent-practice-field { order:0; }
+  #indexPage .gwent-practice-deck { order:1; }
+}
+@media(max-width:800px) {
+  #indexPage .gwent-board-stage { width:100%; max-width:none; }
+  #indexPage .gwent-practice-field { width:100%; }
+  #indexPage .gwent-board-stage > img { width:100%; }
+  #indexPage .gwent-deck-builder { order:3 !important; margin:14px 0; }
+  #indexPage .gwent-deck-options { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #indexPage .gwent-deck-option { min-width:0; }
+  #indexPage .gwent-practice-help { margin:12px 2px; padding:12px; border-left:3px solid #c5a66a; background:#171514; border-radius:3px; }
+}
+@media(max-width:600px) {
+  #indexPage { padding:18px 12px 36px; }
+  #indexPage .practice-guide { margin-bottom:12px; }
+  #indexPage .practice-guide > summary { padding:12px 13px; font-size:.95rem; }
+  #indexPage .practice-explanation { padding:0 13px 13px; font-size:.92rem; line-height:1.6; }
+  #indexPage .gwent-practice-layout { gap:12px; margin:10px 0; }
+  #indexPage .gwent-practice-field { padding:0; }
+  #indexPage .gwent-board-stage { width:100%; overflow:hidden; border-radius:6px; }
+  #indexPage .gwent-board-stage>img { width:100%; height:auto; }
+  #indexPage .gwent-practice-deck { padding:0; }
+  #indexPage .gwent-practice-heading { gap:8px; }
+  #indexPage .gwent-practice-heading h4 { font-size:1rem; }
+  #indexPage .gwent-deck-counter { font-size:.8rem; }
+  #indexPage .gwent-practice-actions { display:grid; grid-template-columns:1fr; gap:8px; }
+  #indexPage .gwent-practice-actions button { width:100%; min-height:46px; padding:10px 12px; }
+  #indexPage .gwent-deck-builder { order:3 !important; padding:10px; margin:12px 0; }
+  #indexPage .gwent-deck-builder h5 { align-items:flex-start; }
+  #indexPage .gwent-deck-builder-toggle { font-size:.8rem; padding:7px 9px; }
+  #indexPage .gwent-deck-builder h5 { font-size:.9rem; line-height:1.45; }
+  #indexPage .gwent-deck-options { grid-template-columns:1fr; gap:7px; }
+  #indexPage .gwent-deck-option { padding:10px; font-size:.88rem; line-height:1.35; }
+  #indexPage .gwent-practice-help { font-size:.86rem; line-height:1.55; }
+}
+
+
+/* Destaque permanente para a área de instruções de Praticar, inclusive no desktop. */
+#indexPage .practice-guide > summary {
+  border: 1px solid #c5a66a;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #29231d, #171514);
+  box-shadow: 0 3px 0 rgba(139, 48, 57, .65), 0 0 0 1px rgba(197,166,106,.12);
+  min-height: 58px;
+  transition: background .18s ease, border-color .18s ease, transform .18s ease;
+}
+#indexPage .practice-guide > summary:hover,
+#indexPage .practice-guide > summary:focus-visible {
+  background: linear-gradient(135deg, #3a2d22, #211a17);
+  border-color: #e2c785;
+  outline: 2px solid rgba(197,166,106,.35);
+  outline-offset: 2px;
+}
+#indexPage .practice-guide-chevron { color:#e0c17e; font-size:1.6rem; }
+/* Destaque mais evidente e consistente para abrir as instruções de prática. */
+#indexPage .practice-guide { margin:18px 0 22px; }
+#indexPage .practice-guide > summary {
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+  padding:18px 22px; min-height:76px; box-sizing:border-box;
+  border:1px solid #514337; border-radius:16px;
+  background:#111214;
+  color:#d8bd80; font-size:clamp(1.05rem,1.5vw,1.35rem); font-weight:700;
+  box-shadow:0 2px 0 rgba(0,0,0,.25);
+  cursor:pointer; list-style:none;
+}
+#indexPage .practice-guide > summary::-webkit-details-marker { display:none; }
+#indexPage .practice-guide > summary::before { content:none; display:none; }
+#indexPage .practice-guide-chevron { margin-left:auto; color:#e0c17e; font-size:2rem; font-weight:400; line-height:1; }
+#indexPage .practice-guide > summary:hover { border-color:#c5a66a; background:#191817; transform:translateY(-1px); }
+#indexPage .practice-guide > summary:focus-visible { outline:3px solid #f0d28c; outline-offset:3px; }
+#indexPage .gwent-deck-builder h5 { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+#indexPage .gwent-deck-builder-toggle { flex:0 0 auto; padding:7px 12px; border:1px solid #c5a66a; border-radius:7px; background:#29221b; color:#f4e5c3; font:inherit; font-size:.82em; cursor:pointer; }
+#indexPage .gwent-deck-builder-toggle:hover, #indexPage .gwent-deck-builder-toggle:focus-visible { background:#403022; outline:2px solid rgba(197,166,106,.45); outline-offset:2px; }
+#indexPage .gwent-deck-builder.is-collapsed #gwentDeckOptions { display:none !important; }
+/* O espaço das cartas jogáveis passa para baixo do tabuleiro em telas pequenas. */
+@media(max-width:1024px), (pointer: coarse) {
+  #indexPage .gwent-practice-field { display:flex; flex-direction:column; }
+  #indexPage .gwent-board-stage { order:0; }
+  #indexPage .gwent-practice-status { order:1; margin:12px 2px 6px; }
+  #indexPage .gwent-available-cards.mobile-card-tray { order:2 !important; position:static; display:block; width:100%; height:auto; margin:8px 0 14px; padding:12px; box-sizing:border-box; border:1px solid #40352c; border-radius:9px; background:#111214; }
+  #indexPage .gwent-available-cards.mobile-card-tray .gwent-practice-heading { display:flex; justify-content:space-between; align-items:center; margin:0 0 10px; }
+  #indexPage .gwent-available-cards.mobile-card-tray .gwent-practice-heading h4 { font-size:1rem; line-height:1.3; color:#e7d2a3; text-shadow:none; }
+  #indexPage .gwent-available-cards.mobile-card-tray .gwent-deck-counter { font-size:.85rem; }
+  #indexPage .gwent-available-cards.mobile-card-tray .gwent-deck-counter strong { min-width:30px; height:30px; font-size:1rem; }
+  #indexPage .gwent-available-cards.mobile-card-tray .gwent-card-tray { display:flex; flex-wrap:wrap; gap:8px; align-items:flex-start; min-height:0; }
+  #indexPage .gwent-available-cards.mobile-card-tray .gwent-card-choice { flex:0 0 clamp(58px,17vw,88px) !important; width:clamp(58px,17vw,88px) !important; height:auto !important; aspect-ratio:2/3 !important; max-height:none !important; border-radius:4px; overflow:hidden; }
+  #indexPage .gwent-available-cards.mobile-card-tray .gwent-card-choice img { width:100% !important; height:100% !important; object-fit:contain !important; }
+}
+
+/* Guia escrito de coleta de cartas */
+#guidesPage .guide-warning{border:1px solid #b94b42;border-left:6px solid #e05a4f;background:linear-gradient(135deg,rgba(100,27,24,.38),rgba(25,20,19,.96));border-radius:12px;padding:20px 22px;margin:18px 0 24px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+#guidesPage .guide-warning h3{margin:0 0 10px;color:#ffb5a9;font-size:1.12rem}
+#guidesPage .guide-warning p{margin:8px 0;line-height:1.65}
+#guidesPage .guide-warning strong{color:#ffe0a0}
+#guidesPage .guide-section{margin:22px 0;padding:20px;border:1px solid rgba(197,166,106,.28);border-radius:12px;background:rgba(16,17,19,.72)}
+#guidesPage .guide-section h3{margin-top:0;color:#e7d2a3}
+#guidesPage .guide-video-placeholder{padding:14px 16px;margin:14px 0;border:1px dashed #8d784f;border-radius:8px;background:rgba(197,166,106,.07);color:var(--text-muted,#c7c0b4)}
+#guidesPage .guide-note{font-size:.94rem;line-height:1.6}
+#guidesPage .guide-location-list{margin:.6rem 0 0;padding-left:1.4rem;display:grid;gap:.45rem}#guidesPage .guide-location-list li{line-height:1.5}
+#guidesPage .guide-card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:14px;margin:16px 0}
+#guidesPage .guide-card{margin:0;padding:10px;border:1px solid rgba(197,166,106,.25);border-radius:9px;background:rgba(0,0,0,.22);text-align:center;min-width:0}
+#guidesPage .guide-card img{display:block;width:100%;height:150px;object-fit:contain;border-radius:5px}
+#guidesPage .guide-card figcaption{font-size:.88rem;line-height:1.35;margin-top:8px;color:var(--text-color,#eee)}
+#guidesPage .guide-obtain-group{margin:18px 0;padding:16px;border-radius:9px;background:rgba(255,255,255,.025);border:1px solid rgba(197,166,106,.18)}
+#guidesPage .guide-obtain-group h4{margin:0 0 8px;color:#e7d2a3;font-size:1.05rem}
+#guidesPage .guide-card-highlight{display:grid;grid-template-columns:minmax(0,1fr) 78px;gap:14px;align-items:center;max-width:100%;min-height:104px;text-align:center;padding:8px 12px;border-radius:8px;background:rgba(0,0,0,.16)}
+#guidesPage .guide-card-highlight>div{grid-column:1;grid-row:1;justify-self:center}
+#guidesPage .guide-card-highlight img{grid-column:2;grid-row:1;width:63px;height:90px;max-height:90px;justify-self:end}
+#guidesPage .guide-obtain-group .guide-card-highlight p{margin:5px 0 0;font-size:.92rem}
+#guidesPage .guide-card-highlight img{object-fit:contain}
+@media(max-width:560px){#guidesPage .guide-card-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}#guidesPage .guide-card{padding:5px}#guidesPage .guide-card img{height:88px}#guidesPage .guide-card-highlight{grid-template-columns:minmax(0,1fr) 66px;gap:8px}#guidesPage .guide-card-highlight img{width:60px;height:86px;max-height:86px}}
+
+
+/* Vídeos incorporados e galeria de cartas do guia */
+#guidesPage .guide-video-embed{margin:16px 0;padding:12px;border:1px solid rgba(197,166,106,.28);border-radius:10px;background:rgba(0,0,0,.2)}
+#guidesPage .guide-video-frame{position:relative;width:100%;aspect-ratio:16/9;margin-top:10px;overflow:hidden;border-radius:7px;background:#000}
+#guidesPage .guide-video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#guidesPage .guide-card-highlight{grid-template-columns:minmax(0,1fr) 110px;gap:18px;padding:12px 16px}
+#guidesPage .guide-card-highlight img{width:100px;height:145px;max-height:145px}
+@media(max-width:560px){#guidesPage .guide-card-highlight{grid-template-columns:minmax(0,1fr) 82px;gap:8px;padding:9px}#guidesPage .guide-card-highlight img{width:76px;height:110px;max-height:110px}}
+
+/* Players de capítulos do guia em vídeo */
+#guidesPage .guide-chapter-embed{display:block!important;width:100%!important;max-width:none!important;min-width:0!important;grid-column:1 / -1!important;box-sizing:border-box;margin:20px 0 26px;padding:12px;border:1px solid rgba(197,166,106,.38);border-radius:12px;background:rgba(15,18,20,.55)}
+#guidesPage .guide-chapter-heading{margin:0 0 12px;color:#ead5a4;font-size:1.02rem;line-height:1.45}
+#guidesPage .guide-chapter-embed .guide-video-frame{position:relative;display:block!important;width:100%!important;max-width:none!important;min-width:0!important;aspect-ratio:16/9;height:auto;min-height:0;overflow:hidden;border-radius:8px;background:#080808}
+#guidesPage .guide-chapter-embed .guide-video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#guidesPage .guide-chapter-open{display:inline-block;margin-top:10px;color:#ead5a4;font-size:.92rem}
+@media (max-width:600px){#guidesPage .guide-chapter-embed{padding:10px;margin:15px 0 20px}#guidesPage .guide-chapter-heading{font-size:.95rem}#guidesPage .guide-chapter-embed .guide-video-frame{aspect-ratio:16/9}}
+
+/* Ajuste de alinhamento das cartas nas missões de Gwent: texto à esquerda, carta à direita. */
+#guidesPage .guide-card-highlight{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:18px!important;text-align:left!important;min-height:150px!important;padding:12px 16px!important}
+#guidesPage .guide-card-highlight>div{flex:1 1 auto!important;min-width:0!important;order:1!important;justify-self:auto!important;text-align:left!important}
+#guidesPage .guide-card-highlight>img{flex:0 0 104px!important;order:2!important;width:104px!important;height:150px!important;max-height:150px!important;object-fit:contain!important;object-position:center!important;justify-self:auto!important;grid-column:auto!important;grid-row:auto!important}
+#guidesPage .guide-dual-rewards .guide-card-highlight{min-height:164px!important;gap:12px!important}
+#guidesPage .guide-dual-rewards .guide-card-highlight>img{flex-basis:96px!important;width:96px!important;height:138px!important;max-height:138px!important}
+@media(max-width:600px){#guidesPage .guide-card-highlight{gap:10px!important;padding:10px!important}#guidesPage .guide-card-highlight>img{flex-basis:78px!important;width:78px!important;height:112px!important;max-height:112px!important}#guidesPage .guide-dual-rewards .guide-card-highlight>img{flex-basis:76px!important;width:76px!important;height:110px!important;max-height:110px!important}}
+
+
+/* Player de capítulos: largura real do painel, não o tamanho padrão de iframe */
+#guidesPage .guide-chapter-embed { display:block !important; width:100% !important; max-width:none !important; min-width:0 !important; box-sizing:border-box !important; }
+#guidesPage .guide-chapter-embed .guide-video-frame { display:block !important; position:relative !important; width:100% !important; max-width:none !important; min-width:0 !important; aspect-ratio:16/9 !important; height:auto !important; box-sizing:border-box !important; }
+#guidesPage .guide-chapter-embed .guide-video-frame iframe { display:block !important; position:absolute !important; inset:0 !important; width:100% !important; max-width:100% !important; height:100% !important; border:0 !important; }
+
+
+/* Same prominent, gold-accented disclosure control on desktop and mobile. */
+#indexPage details.practice-guide { margin:18px 0 22px !important; border:0 !important; background:transparent !important; overflow:visible !important; }
+#indexPage details.practice-guide > summary {
+  display:flex !important; align-items:center !important; justify-content:space-between !important; gap:14px !important;
+  box-sizing:border-box !important; width:100% !important; min-height:72px !important; padding:18px 22px !important;
+  border:2px solid #6a5740 !important; border-radius:16px !important;
+  background:linear-gradient(135deg,#211d19 0%,#111214 78%) !important; color:#d8bd80 !important;
+  font-size:clamp(1.08rem,1.5vw,1.4rem) !important; font-weight:700 !important;
+  box-shadow:0 4px 0 rgba(130,42,52,.72),0 0 0 1px rgba(197,166,106,.18) !important;
+  cursor:pointer !important; list-style:none !important; transition:border-color .18s,background .18s,box-shadow .18s !important;
+}
+#indexPage details.practice-guide > summary::-webkit-details-marker { display:none !important; }
+#indexPage details.practice-guide > summary::marker { content:"" !important; }
+#indexPage details.practice-guide > summary:hover,
+#indexPage details.practice-guide > summary:focus-visible {
+  border-color:#e0c17e !important; background:linear-gradient(135deg,#30251d,#191615) !important;
+  outline:2px solid rgba(224,193,126,.4) !important; outline-offset:2px !important;
+  box-shadow:0 4px 0 rgba(130,42,52,.8),0 0 18px rgba(224,193,126,.15) !important;
+}
+#indexPage .practice-guide-chevron { color:#e0c17e !important; font-size:2rem !important; line-height:1 !important; flex:0 0 auto !important; }
+#indexPage details.practice-guide[open] .practice-guide-chevron { transform:rotate(45deg) !important; }
+#indexPage .gwent-deck-builder-toggle { min-height:40px; }
+#indexPage .gwent-deck-builder.is-collapsed #gwentDeckOptions { display:none !important; }
+/* Keep the instructions visually separated from the practice heading. */
+#indexPage details.practice-guide[open] > :not(summary) { margin-top:18px !important; }
+#indexPage details.practice-guide[open] #practiceText { padding:0 2px !important; }
+/* Desktop: centered heading and no redundant collapse button. */
+@media (min-width:1025px) and (pointer:fine) {
+  #indexPage details.practice-guide > summary { position:relative !important; justify-content:center !important; text-align:center !important; padding-right:58px !important; }
+  #indexPage details.practice-guide > summary > :first-child { flex:1 1 auto !important; text-align:center !important; }
+  #indexPage .gwent-deck-builder-toggle { display:none !important; }
+  #indexPage .gwent-deck-builder { margin-top:14px !important; }
+  #indexPage .gwent-deck-builder.is-collapsed #gwentDeckOptions { display:block !important; }
+}
+
+/* On touch/compact devices the card tray is moved into normal document flow below the board. */
+@media (max-width:1024px), (pointer:coarse) {
+  #indexPage .gwent-practice-layout { display:flex !important; flex-direction:column !important; gap:12px !important; }
+  #indexPage .gwent-practice-field { display:flex !important; flex-direction:column !important; order:0 !important; min-width:0 !important; width:100% !important; }
+  #indexPage .gwent-board-stage { position:relative !important; order:0 !important; width:100% !important; max-width:100% !important; height:auto !important; overflow:hidden !important; }
+  #indexPage .gwent-practice-status { position:static !important; order:1 !important; margin:10px 2px !important; min-height:0 !important; }
+  #indexPage .gwent-available-cards.mobile-card-tray,
+  #indexPage .gwent-available-cards {
+    position:static !important; inset:auto !important; transform:none !important; order:2 !important;
+    display:flex !important; flex-direction:column !important; width:100% !important; max-width:100% !important;
+    height:auto !important; min-height:0 !important; margin:8px 0 12px !important; padding:12px !important;
+    box-sizing:border-box !important; overflow:visible !important; border:1px solid #514337 !important;
+    border-radius:10px !important; background:#111214 !important;
+  }
+  #indexPage .gwent-available-cards .gwent-practice-heading { display:flex !important; align-items:center !important; justify-content:space-between !important; margin:0 0 10px !important; }
+  #indexPage .gwent-available-cards .gwent-practice-heading h4 { font-size:1rem !important; line-height:1.25 !important; }
+  #indexPage .gwent-available-cards .gwent-deck-counter { font-size:.8rem !important; gap:6px !important; }
+  #indexPage .gwent-available-cards .gwent-deck-counter strong { min-width:30px !important; height:30px !important; font-size:1rem !important; }
+  #indexPage .gwent-available-cards .gwent-card-tray { display:grid !important; grid-template-columns:repeat(4,minmax(0,1fr)) !important; gap:8px !important; width:100% !important; height:auto !important; min-height:0 !important; overflow:visible !important; justify-content:stretch !important; align-items:start !important; padding:0 !important; }
+  #indexPage .gwent-available-cards .gwent-card-choice { display:block !important; width:100% !important; height:auto !important; max-height:none !important; aspect-ratio:2/3 !important; min-width:0 !important; flex:none !important; padding:3px !important; border:1px solid #c5a66a !important; border-radius:5px !important; background:#191817 !important; cursor:pointer !important; }
+  #indexPage .gwent-available-cards .gwent-card-choice img { display:block !important; width:100% !important; height:auto !important; aspect-ratio:2/3 !important; object-fit:contain !important; }
+  #indexPage .gwent-available-cards .gwent-card-choice strong, #indexPage .gwent-available-cards .gwent-card-choice small { display:none !important; }
+  #indexPage .gwent-practice-actions { display:flex !important; flex-direction:row !important; flex-wrap:wrap !important; gap:8px !important; width:100% !important; order:3 !important; margin:4px 0 10px !important; }
+  #indexPage .gwent-practice-actions button { flex:1 1 calc(50% - 8px) !important; width:auto !important; min-width:0 !important; min-height:44px !important; padding:10px 12px !important; font-size:.92rem !important; line-height:1.2 !important; white-space:normal !important; }
+  #indexPage .gwent-deck-builder { order:4 !important; width:100% !important; box-sizing:border-box !important; margin:8px 0 14px !important; }
+  #indexPage .gwent-practice-help { order:5 !important; }
+}
+@media (max-width:480px) {
+  #indexPage details.practice-guide > summary { min-height:64px !important; padding:16px 18px !important; }
+  #indexPage .gwent-available-cards .gwent-card-tray { grid-template-columns:repeat(3,minmax(0,1fr)) !important; gap:7px !important; }
+  #indexPage .gwent-practice-actions button { flex-basis:100% !important; min-height:42px !important; padding:9px 10px !important; font-size:.88rem !important; }
+}
+
+
+/* Guias: navegação por páginas, mapas e galerias responsivas */
+#guidesPage .guide-tabs{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 24px;border-bottom:1px solid #383333;padding-bottom:14px}
+#guidesPage .guide-tabs .index-tab{font-size:.94rem}
+#guidesPage .guide-tab-panel{min-width:0;animation:indexFade .2s ease}
+#guidesPage .guide-section{padding:clamp(16px,2.4vw,26px);margin:0 0 18px;border:1px solid rgba(197,166,106,.23);border-radius:12px;background:linear-gradient(145deg,rgba(25,23,22,.92),rgba(13,13,14,.96));box-shadow:0 10px 28px rgba(0,0,0,.14)}
+#guidesPage .guide-section>h3{margin-top:0;padding-bottom:12px;border-bottom:1px solid rgba(197,166,106,.22);font-size:clamp(1.25rem,2.5vw,1.65rem);line-height:1.35}
+#guidesPage .guide-warning{padding:16px 18px;margin:16px 0;border-left:4px solid #c5a66a;border-radius:7px;background:rgba(197,166,106,.08);line-height:1.7}
+#guidesPage .guide-warning h3{margin:0 0 10px;color:#e7d2a3;font-size:1.05rem}
+#guidesPage .guide-map-figure{margin:16px 0 20px;padding:10px;background:#0b0b0c;border:1px solid rgba(197,166,106,.28);border-radius:10px;overflow:hidden}
+#guidesPage .guide-map-link{display:block;cursor:zoom-in}
+#guidesPage .guide-map-link:focus-visible{outline:2px solid #e7d2a3;outline-offset:3px}
+#guidesPage .guide-map-figure img{display:block;width:100%;max-width:100%;max-height:620px;height:auto;object-fit:contain;margin:0 auto;border-radius:6px}
+#guidesPage .guide-map-figure figcaption{padding:10px 4px 2px;color:#c7c0b4;font-size:.9rem;line-height:1.5}
+#guidesPage .guide-card-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:100%;max-width:100%;margin:16px 0}
+#guidesPage .guide-card{padding:10px}
+#guidesPage .guide-card img{height:112px;max-width:100%}
+#guidesPage .guide-obtain-group{margin:18px 0;padding:clamp(13px,2vw,20px);border-radius:10px;background:rgba(255,255,255,.028);border:1px solid rgba(197,166,106,.22)}
+#guidesPage .guide-obtain-group h4{margin:0 0 10px}
+#guidesPage .guide-dual-rewards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#guidesPage .guide-dual-rewards .guide-card-highlight{grid-template-columns:minmax(0,1fr) 112px;padding:10px;min-height:152px}
+#guidesPage .guide-dual-rewards .guide-card-highlight img{width:105px;height:150px;max-height:150px}
+@media(max-width:460px){#guidesPage .guide-dual-rewards{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#guidesPage .guide-dual-rewards .guide-card-highlight{grid-template-columns:minmax(0,1fr) 80px;gap:5px;padding:7px;font-size:.82rem}#guidesPage .guide-dual-rewards .guide-card-highlight img{width:76px;height:108px;max-height:108px}}
+#guidesPage .guide-location-list li{padding-left:2px}
+@media(max-width:760px){
+  #guidesPage .guide-card-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  #guidesPage .guide-card{padding:6px}
+  #guidesPage .guide-card img{height:96px}
+  #guidesPage .guide-tabs{gap:8px}
+  #guidesPage .guide-tabs .index-tab{padding:10px 12px;font-size:.9rem}
+}
+@media(max-width:460px){
+  #guidesPage .guide-card-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  #guidesPage .guide-card img{height:112px;max-width:100%}
+  #guidesPage .guide-section{padding:13px}
+  #guidesPage .guide-map-figure{padding:6px}
+  #guidesPage .guide-map-figure figcaption{font-size:.82rem}
+  #guidesPage .guide-tabs .index-tab{padding:9px 10px;font-size:.84rem}
+}

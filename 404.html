@@ -1,26 +1,13 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Carregando — Gwent</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gwent — The Witcher 3 Remastered</title>
 <script>
-(function () {
-    var base = "/gwent-the-witcher-3-remastered/";
-    var path = window.location.pathname;
-    var valid = [
-        base + "minha-colecao",
-        base + "indice",
-        base + "guias"
-    ];
-    if (valid.indexOf(path.replace(/\/+$/, "")) !== -1) {
-        try { sessionStorage.setItem("gwentRouteFallback", path); } catch (e) {}
-        window.location.replace(base);
-    } else {
-        window.location.replace(base);
-    }
-})();
+// Endereço desconhecido: volta para o início do site.
+location.replace("/gwent-the-witcher-3-remastered/");
 </script>
 </head>
-<body>Carregando o site de Gwent…</body>
+<body><a href="/gwent-the-witcher-3-remastered/">Gwent — The Witcher 3 Remastered</a></body>
 </html>

@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="https://nicknrss.github.io/Gwent-The-Witcher-3-Remastered-Guide/">
+  <a href="https://nicknrss.github.io/gwent-the-witcher-3-remastered/">
     <img src="https://img.shields.io/badge/OPEN-WEBSITE-8B0000?style=for-the-badge" alt="Open Website">
   </a>
   <a href="https://github.com/Nicknrss/gwent-the-witcher-3-remastered">
@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  🌎 Available in <strong>Português</strong> and <strong>English</strong>.
+  🌎 Português · English · Español · Français · Deutsch · Italiano · Polski · Русский
 </p>
 
 ---
@@ -37,12 +37,14 @@ The website is accessible directly through your browser, without requiring addit
 
 ## ✨ Features
 
+- 💾 **Reads Your Save (PC)** — Open a `.sav`, or let the site follow the saves folder (Chrome and Edge), and the checklist fills itself in. The file never leaves your browser.
+- 📍 **Where to Get Each Card** — Every missing card shows its merchant, quest or opponent.
 - 🃏 **Interactive Card Checklist** — Track the cards in your collection.
 - 📚 **Collection Tracking** — Mark collected cards and organize your progress.
 - 🛡️ **Faction Filters** — Browse cards according to their factions.
 - 🔎 **Card Search** — Find specific cards using the available search tools.
 - 🗂️ **Card Categories** — Explore cards organized into groups.
-- 🌎 **Bilingual Interface** — Navigate the website in Portuguese or English.
+- 🌎 **Eight Languages** — Interface and guides, with the card, quest and place names the game itself uses.
 - 🧭 **Collection Guides** — Consult available information to help you collect cards.
 - 🗺️ **Maps and Locations** — Use location references to assist your exploration.
 - 📱 **Responsive Design** — Access the website on desktop computers and mobile devices.
@@ -64,7 +66,7 @@ Use the checklist to organize your progress and consult the available guides whe
 2. Choose your preferred language.
 3. Browse the available cards and factions.
 4. Use the search and filter options to find specific cards.
-5. Mark the cards you have collected.
+5. Open your save, or mark the cards you have collected by hand.
 6. Consult the available guides and maps when you need help.
 7. Update your checklist as you progress through the game.
 
@@ -73,7 +75,7 @@ Use the checklist to organize your progress and consult the available guides whe
 ## 🌐 Access the Website
 
 <p align="center">
-  <a href="https://nicknrss.github.io/Gwent-The-Witcher-3-Remastered-Guide/">
+  <a href="https://nicknrss.github.io/gwent-the-witcher-3-remastered/">
     <strong>🐺 OPEN GWENT CHECKLIST & GUIDE</strong>
   </a>
 </p>
@@ -92,15 +94,25 @@ This project uses the following web technologies and services:
 - **GitHub** — Source code hosting and version control.
 - **GitHub Pages** — Website hosting.
 
+### Files
+
+There is no build step: open `index.html` or serve the folder.
+
+- `js/cards.js` — every card, by its ID in the game, with where to get it.
+- `js/names/` — official names in each language; `js/lang/` — the site's own texts.
+- `js/guide.js` — structure of the guides, with no text tied to a language.
+- `js/save-reader.js` — save reader; `js/practice.js` — practice board; `js/app.js` — everything else.
+- `tests/check.js` — checks data, texts and the save reader: `node tests/check.js`.
+
 ## 🇧🇷 Sobre o Projeto
 
 O **Gwent Checklist & Guide** é um projeto independente, feito por fã, criado para ajudar jogadores de *The Witcher 3: Wild Hunt* a organizar e acompanhar sua coleção de cartas de Gwent.
 
-O site oferece um checklist interativo, filtros por facção, pesquisa de cartas e recursos de apoio à coleta.
+O site lê o seu save do jogo (PC) e marca as cartas sozinho, sem enviar o arquivo a ninguém. Oferece também um checklist interativo, filtros por facção, pesquisa de cartas e recursos de apoio à coleta.
 
 A proposta é facilitar a busca pelas cartas disponíveis no jogo, ajudando tanto quem está começando sua jornada quanto quem deseja completar a coleção.
 
-O projeto possui interface em português e inglês e pode ser acessado diretamente pelo navegador, tanto no computador quanto no celular.
+O projeto está em oito idiomas e pode ser acessado diretamente pelo navegador, tanto no computador quanto no celular.
 
 ### 🎯 Objetivos
 
@@ -108,12 +120,12 @@ O projeto possui interface em português e inglês e pode ser acessado diretamen
 - Ajudar os jogadores a organizar as cartas obtidas.
 - Tornar a consulta às cartas mais prática.
 - Reunir recursos de apoio à coleta.
-- Oferecer uma experiência acessível em português e inglês.
+- Oferecer uma experiência acessível em vários idiomas.
 
 ### 🔗 Acesse o site
 
 <p align="center">
-  <a href="https://nicknrss.github.io/Gwent-The-Witcher-3-Remastered-Guide/">
+  <a href="https://nicknrss.github.io/gwent-the-witcher-3-remastered/">
     <strong>🐺 ACESSAR O GWENT CHECKLIST & GUIDE</strong>
   </a>
 </p>
@@ -145,5 +157,5 @@ This project is intended as a fan-made companion for players.
   <br>
   Made for Gwent collectors and fans of The Witcher.
   <br><br>
-  <sub>Version 1.0.0 — Initial Public Release</sub>
+  <sub>Version 2.0.0</sub>
 </p>
